@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nkosinathi Skosana | Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #0a0a0a;
+    color: #f5f0e8;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo { font-size: 1.5rem; color: #c9a84c; letter-spacing: 3px; font-weight: bold; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    color: #f5f0e8;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover { color: #c9a84c; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 4rem 4rem;
+    background: #0a0a0a;
+  }
+
+  .hero-content { max-width: 700px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c9a84c;
+    border: 1px solid #c9a84c;
+    padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 { font-size: 5rem; font-weight: bold; line-height: 1.05; margin-bottom: 1.5rem; }
+  .hero h1 span { color: #c9a84c; }
+
+  .hero-desc {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    padding: 0.9rem 2rem;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+  }
+
+  .btn-gold { background: #c9a84c; color: #0a0a0a; font-weight: bold; }
+  .btn-gold:hover { background: #e8c97a; }
+  .btn-outline { background: transparent; color: #f5f0e8; border: 1px solid rgba(245,240,232,0.4); }
+  .btn-outline:hover { border-color: #c9a84c; color: #c9a84c; }
+
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title { font-size: 2.8rem; font-weight: bold; margin-bottom: 1rem; }
+  .gold-line { width: 60px; height: 3px; background: #c9a84c; margin-bottom: 3rem; }
+
+  .about { background: #141414; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 1.2rem;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .stat-box {
+    background: #1e1e1e;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.5rem;
+  }
+
+  .stat-num { font-size: 2.8rem; color: #c9a84c; font-weight: bold; line-height: 1; margin-bottom: 0.5rem; }
+
+  .stat-lbl {
+    font-family: Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .skills { background: #0a0a0a; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-box {
+    background: #141414;
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 1.75rem;
+  }
+
+  .skill-box h3 {
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #c9a84c;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    font-family: Arial, sans-serif;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.8rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: rgba(245,240,232,0.85);
+  }
+
+  .projects { background: #141414; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .project-card {
+    background: #1e1e1e;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-left: 3px solid #c9a84c;
+    padding: 2rem;
+  }
+
+  .proj-year {
+    font-family: Arial, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-card h3 { font-size: 1.1rem; margin-bottom: 0.9rem; line-height: 1.3; }
+
+  .project-card p {
+    font-family: Arial, sans-serif;
+    font-size: 0.87rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 1.25rem;
+  }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .badge {
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(201,168,76,0.1);
+    color: #c9a84c;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .contact { background: #0a0a0a; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    text-decoration: none;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .contact-item:hover { color: #c9a84c; }
+
+  .contact-lbl {
+    font-family: Arial, sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c9a84c;
+    min-width: 75px;
+  }
+
+  .contact-val { font-family: Arial, sans-serif; font-size: 0.88rem; }
+
+  .form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form label {
+    font-family: Arial, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .form input, .form textarea {
+    width: 100%;
+    background: #141414;
+    border: 1px solid rgba(245,240,232,0.15);
+    color: #f5f0e8;
+    padding: 0.85rem 1rem;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    resize: none;
+  }
+
+  .form input:focus, .form textarea:focus { border-color: #c9a84c; }
+  .form textarea { height: 130px; }
+
+  footer {
+    background: #141414;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name { color: #c9a84c; font-size: 1rem; letter-spacing: 2px; }
+  .footer-copy { font-family: Arial, sans-serif; font-size: 0.78rem; color: #888; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .hero { padding: 80px 1.5rem 3rem; }
+    .hero h1 { font-size: 2.8rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">N.S</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">Available for Internships</span>
+    <h1>Nkosinathi<br><span>Skosana</span></h1>
+    <p class="hero-desc">IT Student at Belgium Campus ITversity. Aspiring Data and Business Analyst passionate about technology, problem solving and building meaningful solutions.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-gold">View My Work</a>
+      <a href="https://github.com/Precious0205/CV/blob/main/Nkosinathi_Skosana_CV.pdf" target="_blank" class="btn btn-outline">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <p class="section-label">Who I Am</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="gold-line"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a motivated and detail-oriented IT student with strong skills in software development, database systems and problem solving. I am passionate about building efficient applications and continuously learning modern technologies.</p>
+      <p>I am seeking an internship opportunity to apply my programming knowledge, contribute to real-world projects and gain industry experience in Data Analysis or Business Analysis.</p>
+      <p>Based in Pretoria, South Africa. Open to opportunities across Johannesburg and surrounding areas.</p>
+      <br>
+      <a href="https://github.com/Precious0205/CV/blob/main/Nkosinathi_Skosana_CV.pdf" target="_blank" class="btn btn-gold">Download Full CV</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num">6+</div><div class="stat-lbl">Languages Known</div></div>
+      <div class="stat-box"><div class="stat-num">5+</div><div class="stat-lbl">Projects Built</div></div>
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Years Studying</div></div>
+      <div class="stat-box"><div class="stat-num">1</div><div class="stat-lbl">Goal: Internship</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <p class="section-label">What I Know</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="gold-line"></div>
+  <div class="skills-grid">
+    <div class="skill-box">
+      <h3>Programming</h3>
+      <div class="tags">
+        <span class="tag">Java</span><span class="tag">C#</span><span class="tag">Python</span>
+        <span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-box">
+      <h3>Databases</h3>
+      <div class="tags">
+        <span class="tag">PostgreSQL</span><span class="tag">JavaDB / Derby</span>
+        <span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">Microsoft Access</span>
+      </div>
+    </div>
+    <div class="skill-box">
+      <h3>Tools</h3>
+      <div class="tags">
+        <span class="tag">GitHub</span><span class="tag">NetBeans</span>
+        <span class="tag">Visual Studio</span><span class="tag">IntelliJ IDEA</span>
+        <span class="tag">pgAdmin</span><span class="tag">Tomcat</span>
+      </div>
+    </div>
+    <div class="skill-box">
+      <h3>Concepts</h3>
+      <div class="tags">
+        <span class="tag">OOP</span><span class="tag">SDLC</span>
+        <span class="tag">Database Design</span><span class="tag">ERD Design</span>
+        <span class="tag">CRUD Operations</span><span class="tag">Software Testing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <p class="section-label">What I Have Built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="gold-line"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="proj-year">2026</div>
+      <h3>Employee Management System — Desktop</h3>
+      <p>Java Swing desktop application with full CRUD operations for managing employees, departments and payroll using JavaDB/Derby database.</p>
+      <div class="badges"><span class="badge">Java</span><span class="badge">Swing</span><span class="badge">JavaDB</span><span class="badge">JDBC</span><span class="badge">OOP</span></div>
+    </div>
+    <div class="project-card">
+      <div class="proj-year">2026</div>
+      <h3>Employee Management System — Web</h3>
+      <p>Java web application using JSP and Servlets with PostgreSQL database. Includes login, registration, dashboard and employee management.</p>
+      <div class="badges"><span class="badge">Java</span><span class="badge">JSP</span><span class="badge">Servlets</span><span class="badge">PostgreSQL</span><span class="badge">Tomcat</span></div>
+    </div>
+    <div class="project-card">
+      <div class="proj-year">2026</div>
+      <h3>Book Manager App</h3>
+      <p>Java Swing application with Derby database for managing books. Demonstrates core Java, OOP and database connectivity concepts.</p>
+      <div class="badges"><span class="badge">Java</span><span class="badge">Swing</span><span class="badge">Derby</span><span class="badge">JDBC</span></div>
+    </div>
+    <div class="project-card">
+      <div class="proj-year">2025</div>
+      <h3>Gadget Catalog Web Platform</h3>
+      <p>Interactive gadget comparison and bookmarking system with search, favourites and comparison features.</p>
+      <div class="badges"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span></div>
+    </div>
+    <div class="project-card">
+      <div class="proj-year">2025</div>
+      <h3>SmartLibrary Management System</h3>
+      <p>Menu-driven library loan tracking application in C# with CRUD operations, file handling and overdue tracking.</p>
+      <div class="badges"><span class="badge">C#</span><span class="badge">OOP</span><span class="badge">File Handling</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="gold-line"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>I am actively seeking internship opportunities in software development, data analysis and business analysis. Feel free to reach out if you would like to connect or collaborate.</p>
+      <a href="mailto:skosanankosinathi77@gmail.com" class="contact-item">
+        <span class="contact-lbl">Email</span><span class="contact-val">skosanankosinathi77@gmail.com</span>
+      </a>
+      <a href="tel:+27676719982" class="contact-item">
+        <span class="contact-lbl">Phone</span><span class="contact-val">+27 67 671 9982</span>
+      </a>
+      <a href="https://www.linkedin.com/in/nkosinathi-skosana-40a4a3331" target="_blank" class="contact-item">
+        <span class="contact-lbl">LinkedIn</span><span class="contact-val">nkosinathi-skosana</span>
+      </a>
+      <a href="https://github.com/Precious0205" target="_blank" class="contact-item">
+        <span class="contact-lbl">GitHub</span><span class="contact-val">Precious0205</span>
+      </a>
+      <a href="https://github.com/Precious0205/CV/blob/main/Nkosinathi_Skosana_CV.pdf" target="_blank" class="contact-item">
+        <span class="contact-lbl">CV</span><span class="contact-val">Download My CV</span>
+      </a>
+    </div>
+    <div>
+      <form class="form" onsubmit="handleSubmit(event)">
+        <div><label>Your Name</label><input type="text" placeholder="John Smith" required></div>
+        <div><label>Your Email</label><input type="email" placeholder="john@example.com" required></div>
+        <div><label>Message</label><textarea placeholder="I would like to discuss an internship opportunity..." required></textarea></div>
+        <button type="submit" class="btn btn-gold" id="submitBtn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Nkosinathi Skosana</div>
+  <div class="footer-copy">Pretoria, South Africa &nbsp;|&nbsp; Belgium Campus ITversity &nbsp;|&nbsp; 2026</div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = 'Message Sent!';
+    btn.style.background = '#2a6e2a';
+    btn.style.color = '#fff';
+    setTimeout(function() {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
